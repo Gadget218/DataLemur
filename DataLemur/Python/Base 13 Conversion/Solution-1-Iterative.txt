@@ -1,0 +1,20 @@
+def convertToBase13(num):
+  if num==0:
+    return "0"
+  basedigit = '0123456789ABC'
+  digits = ''
+  positive = abs(num)
+  
+  while positive > 0:
+    # Append digits/letters
+    digits += basedigit[positive%13]
+    positive = positive//13
+    
+  # Reverse the string at the end
+  reversedigits = digits[::-1]
+  if num<0:
+    return "-"+reversedigits
+  else:
+    return reversedigits
+
+T:O(n)

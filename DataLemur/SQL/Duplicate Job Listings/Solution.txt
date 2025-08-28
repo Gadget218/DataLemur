@@ -1,0 +1,6 @@
+WITH job_count AS (SELECT COUNT(*) FROM job_listings
+GROUP BY (company_id,title, description)
+HAVING count(job_id)>1)
+
+SELECT COUNT(*) AS duplicate_companies
+FROM job_count;

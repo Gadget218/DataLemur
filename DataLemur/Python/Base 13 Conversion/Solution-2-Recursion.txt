@@ -1,0 +1,17 @@
+def convertToBase13(num):
+  
+  basedigit = '0123456789ABC'
+  
+  def convert(positive_num):
+    if positive_num<13:
+      return basedigit[positive_num]
+    else:
+      return convert(positive_num//13)+basedigit[positive_num%13]
+  
+  if num<0:
+    return "-"+convert(abs(num))
+  else:
+    return convert(num)
+
+
+T:O(n)

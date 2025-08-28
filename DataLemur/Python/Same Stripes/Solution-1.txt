@@ -1,0 +1,13 @@
+def is_same_stripes(matrix):
+  diagonals ={}
+  for i in range(len(matrix)):
+    for j in range(len(matrix[0])):
+      '''Check if this diagonal has been seen and if the current element matches'''
+      if i-j in diagonals and diagonals[i-j] != matrix[i][j]:
+        return False #mismatch found
+      else:
+        #store the first element of this  diagonal index differance
+        diagonals[i-j]=matrix[i][j]
+  return True
+
+T:O(nxm)

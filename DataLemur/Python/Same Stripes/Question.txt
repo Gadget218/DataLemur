@@ -1,0 +1,102 @@
+You are given an m x n matrix. Your task is to determine if the matrix has diagonal stripes where all elements in each diagonal from top-left to bottom-right are of the same stripe—that is, they are identical.
+
+In this context, each diagonal stripe runs from the top-left corner to the bottom-right corner of the matrix. Check if every diagonal stripe consists entirely of the same number.
+
+Return True if all diagonal stripes are of the same stripe, otherwise return False.
+
+Example #1
+Same Stripe DataLemur Example 1
+
+Input: matrix = [[42, 7, 13, 99], [6, 42, 7, 13], [1, 6, 42, 7]]
+
+Output: True
+
+Explanation:
+In this grid, the diagonals are:
+
+[1]
+[6, 6]
+[42, 42, 42]
+[7, 7, 7]
+[13, 13]
+[99]
+All elements in each diagonal ar identical. Thus, the answer is True.
+
+Example #2
+Input: matrix = [[8, 23], [69, 1]]
+
+Output: False
+
+![Same Stripe DataLemur Example 2]
+
+Explanation:
+The diagonal [8, 1] does not consist of elements of the same stripe.
+
+Hint #1
+
+Alright, let's start with the first step. Imagine you're trying to group together all elements that belong to the same diagonal (or stripe, as we're calling it). You can use a dictionary for quick 
+O
+(
+1
+)
+O(1) access! Each diagonal will have its own list of elements, and we'll identify diagonals by using a little math trick (coming soon!).
+
+Here’s how to do that:
+
+def is_same_stripes(matrix):
+    same_diagonal_elements = {}
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            '''
+            Store elements in their respective diagonal.
+            '''
+Hint #2
+
+Now, how do we figure out which diagonal each element belongs to? Well, here's a neat observation: If you subtract the row index (i) from the column index (j), you'll get the same result for elements that are part of the same diagonal.
+
+Let's look at an example to make this clearer:
+
+1	2	3
+4	1	2
+7	4	1
+The 1's are at (0,0), (1,1), and (2,2), and notice that for all of them, i - j = 0.
+The 2's are at (0,1) and (1,2), and for both, i - j = -1.
+So, we can use i - j as the key in our dictionary to identify diagonals. For the example above, your dictionary would look like this:
+
+same_diagonal_elements = {
+    0: [1, 1, 1],
+    -1: [2, 2],
+    -2: [3],
+    1: [4, 4]
+}
+Cool, right? This gives you a way to group all diagonal elements together!
+
+Hint #3
+
+Now that you've stored all the elements in their respective diagonal stripes, it's time to check if the elements in each stripe are all the same. If you find even one diagonal where the elements don’t match, you can return False right away.
+
+Here’s how to do that:
+
+def is_same_stripes(matrix):
+    same_diagonal_elements = {}
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            '''
+            Store elements in their respective diagonal.
+            '''
+    for key in same_diagonal_elements:
+        print(same_diagonal_elements[key])
+        '''
+        Check if the elements in same_diagonal_elements[key] are all the same.
+        If not, return False.
+        '''
+    return True
+Remember, as soon as you spot a diagonal that’s not 'of the same stripe,' you can stop and return False! And after you finish iterating over the dictionary, you can return True since all the diagonal elements have the same element by now.
+
+Hint #4
+
+Nice work! Now here’s the part where an interviewer might say, “Can you make this more efficient? Do we really need all that extra space?”
+
+The answer: Nope! You don’t need to store all the elements. Instead, as you iterate through the matrix, you can directly compare each element to the previous one in the same diagonal. If any two elements don’t match, you can return False immediately.
+
+And how do you find the previous element in the same diagonal? Simple: for an element at (i, j), the previous diagonal element is at (i-1, j-1), if that’s still within the bounds of the matrix.
